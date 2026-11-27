@@ -42,7 +42,7 @@ Take a smooth compact cutoff $\psi$ equal to one on $B(0,2)$ and supported in th
 
 The paper invokes Zygmund for the $L^1$ size of $S_N$. Here a quarter-period translation negates its lowest-frequency term and preserves the others. Averaging the translated and original powers yields $\int_0^1 S_N^2=N/2$ and $\int_0^1 S_N^4\le2N^2$. These bounds, oddness and periodicity imply $\int_t^{t+1}|S_N-a|\ge\sqrt N/16$ for every $a,t\in\mathbb R$. For $x\in B(0,1)$ a coordinate cylinder of length one lies in $B(x,1)$, where $F_N=S_N(y_1)$. Taking $a$ to be the real part of the ball average gives $M^\sharp F_N(x)\ge c_n\sqrt N$ with $c_n>0$. [Lacunary moments](../Mazya/Lacunary.lean) · [Ball slicing and the lower bound](../Mazya/Negative.lean)
 
-To detect this lower bound in $b$, use a fixed nonnegative Schwartz test $w$ with Fourier support in the unit ball and positive mass on the spatial unit ball. It is obtained by squaring the inverse transform of a real even frequency bump. If $g\in B$ has nonnegative real part almost everywhere and $\operatorname{Re}g\ge L$ almost everywhere on the unit ball, then
+To detect this lower bound in $b$, use a fixed nonnegative Schwartz test $w$ with Fourier support in the unit ball and positive mass on the spatial unit ball. It is obtained by squaring the inverse transform of a real even frequency bump. If $g\in B$ has nonnegative real part almost everywhere and $\mathrm{Re}g\ge L$ almost everywhere on the unit ball, then
 
 $$
 L\int_{B(0,1)} w\le\mathrm{Re}\langle w,g\rangle
