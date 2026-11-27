@@ -19,21 +19,5 @@ The proof works for every smooth nonincreasing cutoff with the two prescribed pl
 | [Statement review](reviews/statement.md) | AI comparison of the two standalone challenges with the arXiv source |
 | [formalization.yaml](formalization.yaml) | Palomar metadata with the full mathematical statement |
 
-## Build and check
-
-With Elan installed, Lake selects Lean 4.36.0 from `lean-toolchain`. The manifest pins Mathlib and its dependencies. On Linux with `bubblewrap`, run the following in the repository.
-
-```sh
-lake exe cache get
-lake build Mazya Challenge Solution ComponentChallenge ComponentSolution
-lake env lean Axioms.lean
-lake env lean ComponentAxioms.lean
-bash scripts/verify-comparator.sh comparator.json
-bash scripts/verify-comparator.sh comparator.components.json
-```
-
-The challenge proof holes designate statements for Comparator. The solution does not import either challenge. The GitHub workflow **Lean build** starts on push and retains the build, axiom and Comparator logs. [Workflow](.github/workflows/lean.yml)
-
-## Attribution
-
-Vjekoslav Kovač is the author of the paper and the named formalization author. Codex AI agents implemented the Lean proofs and conducted the separately labeled AI reviews. The project uses Mathlib and adapts a covering proof from the Carleson project. The separate verifier entry points follow the Palomar setup. [Attribution and scope](docs/verification.md)
+The GitHub workflow **Lean build** starts on push and retains the build, axiom and Comparator logs. [Workflow](.github/workflows/lean.yml)
+Codex AI agents implemented the Lean proofs and conducted the separately labeled AI reviews. The project uses Mathlib and adapts a covering proof from the Carleson project. [Attribution and scope](docs/verification.md)
