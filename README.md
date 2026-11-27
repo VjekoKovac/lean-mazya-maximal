@@ -20,4 +20,5 @@ The proof works for every smooth nonincreasing cutoff with the two prescribed pl
 | [formalization.yaml](formalization.yaml) | Palomar metadata with the full mathematical statement |
 
 The GitHub workflow **Lean build** starts on push and retains the build, axiom and Comparator logs. [Workflow](.github/workflows/lean.yml)
+
 Codex AI agents implemented the Lean proofs and conducted the separately labeled AI reviews. The project uses Mathlib and adapts a covering proof from the Carleson project. [Attribution and scope](docs/verification.md)
