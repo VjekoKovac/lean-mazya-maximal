@@ -28,7 +28,7 @@ Here each $L^\infty$ norm is an essential supremum. In Lean, band index $k=0,1,\
 Let $K_r$ be the normalized signum kernel on the radius-$r$ ball. For the $k$-th Lean band, choose an auxiliary Schwartz kernel $h$ whose multiplier equals one on that band's support and vanishes at zero. Cancellation of $K_r$ bounds $\|K_r*h\|_1$ by $r\|\nabla h\|_1$. Cancellation of $h$ gives the complementary bound by integrating its first absolute moment against the translation estimate for $K_r$. Lean proves the needed estimate for the signum kernel directly. The contribution from crossing the unit sphere is controlled by the volume of a thin spherical shell. Inside the ball the change in direction is bounded using $|x|^{-1}$ in dimensions $n\ge2$. In dimension one the sign can change only near zero. Scaling the two estimates gives a constant $C=C(n,\varphi)$ such that
 
 $$
-\|A_{x,r}[P_{k+1}f(y)\operatorname{dir}(y-x)]\|
+\|A_{x,r}[P_{k+1}f(y)\mathrm{dir}(y-x)]\|
 \le C\min\{2^kr,(2^kr)^{-1}\}\,b(f).
 $$
 
@@ -45,8 +45,8 @@ The paper invokes Zygmund for the $L^1$ size of $S_N$. Here a quarter-period tra
 To detect this lower bound in $b$, use a fixed nonnegative Schwartz test $w$ with Fourier support in the unit ball and positive mass on the spatial unit ball. It is obtained by squaring the inverse transform of a real even frequency bump. If $g\in B$ has nonnegative real part almost everywhere and $\operatorname{Re}g\ge L$ almost everywhere on the unit ball, then
 
 $$
-L\int_{B(0,1)} w\le\operatorname{Re}\langle w,g\rangle
-=\operatorname{Re}\langle w,P_{\le0}g\rangle
+L\int_{B(0,1)} w\le\mathrm{Re}\langle w,g\rangle
+=\mathrm{Re}\langle w,P_{\le0}g\rangle
 \le b(g)\int_{\mathbb R^n}w.
 $$
 
