@@ -1,0 +1,4 @@
+$ lake env lean ComponentAxioms.lean
+'Mazya.lacunary_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.dyadic_radius_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0

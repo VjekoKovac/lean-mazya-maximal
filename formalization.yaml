@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A Banach space that distinguishes two maximal operators"
+  authors: ["Vjekoslav Kovač"]
+  responsible_maintainers: ["Vjekoslav Kovač"]
+  license: "Apache-2.0"
+  description: >-
+    Theorem 1 of Vjekoslav Kovač, arXiv:2605.17663v2. For every integer n≥1
+    and every smooth nonincreasing φ:ℝ→ℝ with φ(t)=1 for t≤1 and φ(t)=0
+    for t≥2, work on complex Lebesgue L²(ℝⁿ) modulo almost-everywhere equality.
+    Let P₀ be the Fourier multiplier φ(|ξ|) and Pⱼ the multiplier
+    φ(|ξ|/2ʲ)−φ(|ξ|/2ʲ⁻¹) for j≥1, with Fourier phase exp(−2πix·ξ).
+    Define ‖f‖B=‖P₀f‖∞+supⱼ≥₁‖Pⱼf‖∞+‖f‖₂ and B={f∈L²:‖f‖B<∞}.
+    All L∞ norms are essential suprema. For the average A over the ball
+    B(x,r), M⋄f(x)=supᵣ>₀‖A[((y−x)/|y−x|)f(y)]‖₂, with the Euclidean
+    vector norm on ℂⁿ, and M♯f(x)=supᵣ>₀ A[|f−A[f]|]. Both suprema are
+    over all positive real radii. There exists a finite constant C≥0,
+    depending only on n and φ, such that for every f∈B the actual
+    nonnegative function M⋄f is finite almost everywhere and represents
+    an element g of B with ‖g‖B≤C‖f‖B. There is no finite constant
+    with the corresponding property for M♯. The construction also proves
+    that B, with this norm, is a translation-invariant complex Banach space
+    contained in L¹loc(ℝⁿ).
+classification:
+  arxiv: ["math.CA", "math.FA"]
+  msc2020: ["42B25", "42B35"]
+sources:
+  - title: "A Banach space that distinguishes two maximal operators"
+    authors: ["Vjekoslav Kovač"]
+    type: "article"
+    id: "arXiv:2605.17663v2"
+    location: "https://arxiv.org/abs/2605.17663v2"
+    relationship: "formalizes"
+    note: "Theorem 1, p. 3; definitions in §1 and proof in §§2–3. The uploaded TeX and bibliography each match the v2 arXiv source byte for byte."
+related_formalizations:
+  - relationship: "builds-on"
+    id: "https://github.com/fpvandoorn/carleson/tree/f7487cc9da4d1e73f009dc0280cd5b958f3e2c78"
+    note: "The Vitali covering argument in Carleson/ToMathlib/HardyLittlewood.lean is adapted to Euclidean Lebesgue volume in Mazya/Covering.lean."
+status:
+  scope: >-
+    Unconditional proof of both conclusions of Theorem 1. The stronger
+    single-function assertion in Proposition 7 is outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Mazya.theorem_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6 family, Codex"]
+      framework: "Codex Work Mode, separate AI review, Lean 4.36.0 and Mathlib"
+      tool_setup: "Lake, Lean Comparator, NanoDa and con-ron. See docs/verification.md and docs/checks/ for versions, commands and transcripts."
+      prompting_notes: "Preserve Theorem 1 and its concrete space, follow the paper's proof, check numerical estimates in the kernel and compare the result to a standalone challenge."
+  notes: "The named formalization author follows the submitter's designation. AI agents implemented and reviewed the Lean development."
+fidelity:
+  divergences: >-
+    Band k in Lean means j=k+1 in the paper. The proof establishes the
+    positive estimate for the actual signum kernel using explicit translation
+    moduli and all real radii. It proves lacunary oscillation from elementary
+    second and fourth moments, uses a positive bandlimited averaging test,
+    and takes the subsequence N=4ᵏ and m=2k in the final contradiction.
+review:
+  status: "Independently AI-reviewed; human sign-off has not been recorded."
+  reviewers: ["Independent Codex AI statement reviewer", "Separate Codex AI proof reviewers"]
+  notes: "See reviews/statement.md, reviews/proof.md, reviews/proof-samples.md, reviews/frequency-estimates.md and reviews/negative.md. Machine checks and the limits of the reviews are recorded in docs/verification.md."
+alignment:
+  namespace: "Mazya"
+  statements:
+    - source: "Theorem 1, p. 3"
+      lean: "Mazya.theorem_1"
+      module: "Solution"
+      status: "proved"
+      note: "For every n≥1 and every admissible cutoff φ, M⋄ is bounded on the concrete Besov–L² intersection while M♯ is unbounded there."
+acknowledgements: >-
+  Mathlib supplies Plancherel, Fourier analysis on Schwartz and L² spaces,
+  Lebesgue integration, Vitali covering, and Hölder inequalities. The project
+  adapts a covering proof from the Carleson project. The verifier script
+  follows PalomarTemplate; the organization was inspired by roos-j/lean-dfr.

@@ -1,0 +1,15 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+$ bwrap --version
+bubblewrap 0.12.0
+$ (cd "$(lean --print-prefix)/bin" && sha256sum lake lean leanchecker leanexport nanoda_bin con-ron)
+42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2  lake
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  lean
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  leanchecker
+8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5  leanexport
+8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  nanoda_bin
+4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef  con-ron
+$ python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))'
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842

@@ -1,0 +1,15 @@
+$ lake build Mazya Challenge Solution ComponentChallenge ComponentSolution
+⚠ [7692/7796] Replayed Mazya.KernelScaling
+warning: Mazya/KernelScaling.lean:42:58: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mazya/KernelScaling.lean:42:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7785/7796] Replayed Challenge
+warning: Challenge.lean:90:8: declaration uses `sorry`
+⚠ [7794/7796] Built ComponentChallenge (4.1s)
+warning: ComponentChallenge.lean:15:8: declaration uses `sorry`
+warning: ComponentChallenge.lean:20:8: declaration uses `sorry`
+Build completed successfully (7796 jobs).
+exit code: 0

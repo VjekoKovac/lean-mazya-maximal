@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ComponentChallenge",
+  "solution_module": "ComponentSolution",
+  "theorem_names": ["Mazya.lacunary_unit_interval", "Mazya.dyadic_radius_sum"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

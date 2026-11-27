@@ -1,0 +1,12 @@
+$ lake env lean Axioms.lean
+'Mazya.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.diamond_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.diamond_l2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.sharp_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.testFunction_besov_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.Lacunary.osc_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.bandAverage_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.bNorm_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.bNorm_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mazya.exists_positive_bandlimited_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0

@@ -1,0 +1,55 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and check the proof against its statement
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+      - name: Install Comparator's sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes bubblewrap
+          if [[ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Build the project and both entry points
+        shell: bash
+        run: lake build Mazya Challenge Solution ComponentChallenge ComponentSolution 2>&1 | tee build.log
+      - name: Print axiom dependencies
+        shell: bash
+        run: |
+          lake env lean ComponentAxioms.lean 2>&1 | tee components-axioms.log
+          lake env lean Axioms.lean 2>&1 | tee axioms.log
+      - name: Check proved component statements and replay their proofs
+        shell: bash
+        run: bash scripts/verify-comparator.sh comparator.components.json 2>&1 | tee components.log
+      - name: Check Theorem 1 and replay its proof
+        shell: bash
+        run: bash scripts/verify-comparator.sh comparator.json 2>&1 | tee theorem-1.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verification-${{ github.sha }}
+          path: |
+            build.log
+            axioms.log
+            components-axioms.log
+            components.log
+            theorem-1.log

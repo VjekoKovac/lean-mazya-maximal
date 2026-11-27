@@ -1,0 +1,3 @@
+Compared files in upload/ with the matching members of https://arxiv.org/src/2605.17663v2
+mazya_maximal_operators.tex: byte-for-byte match, 39957 bytes, sha256 cce727c1bf53fc0dad9ba9adef8cf21186d54fcf429cd50726ccc2325ce7f6ba
+mazya_maximal_operators.bib: byte-for-byte match, 22316 bytes, sha256 9a1f8d520db4241003745bf9d21ab746fd8e80d68a1b761fbe7e190ccc5e0261

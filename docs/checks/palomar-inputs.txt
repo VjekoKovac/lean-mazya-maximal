@@ -1,0 +1,15 @@
+$ git -C ../tooling/schema-current rev-parse HEAD
+99c678e569c7c4c0772db297c5ddd5e4c9b6322e
+$ git -C ../tooling/palomar-current rev-parse HEAD
+046554302064b2c83c2b924bea6db87fc5900c68
+$ PYTHONPATH=../tooling/palomar-current python3 scripts/check-palomar-inputs.py ../tooling/schema-current/schema/v0.4.schema.json
+Python 3.12.14 PyYAML 6.0.3 jsonschema 4.26.0
+Schema https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+Schema SHA-256 25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce
+Metadata SHA-256 d52c9482d6d7759ab052cc84cdc4990b195e2c9c38ab90939695ca207aa92273
+formalization.yaml v0.4 schema: PASS
+Palomar metadata minimum: PASS
+Palomar source header and length checks: PASS for 46 files
+comparator.json: PASS ['Mazya.theorem_1'] ['propext', 'Classical.choice', 'Quot.sound']
+comparator.components.json: PASS ['Mazya.lacunary_unit_interval', 'Mazya.dyadic_radius_sum'] ['propext', 'Classical.choice', 'Quot.sound']
+exit code: 0

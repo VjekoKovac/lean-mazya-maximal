@@ -1,0 +1,16 @@
+$ sha256sum ComponentChallenge.lean ComponentSolution.lean comparator.components.json Mazya/{Definitions,Lacunary,Oscillation,Positive}.lean
+2d5c60c03b183dce38083592570ee8256aadd5331cbcf875290872fbdf385352  ComponentChallenge.lean
+801b82a48be00603ba8cc6f1dad8ceb9f4d806f02acaee7dd9a31831aa6b1f0b  ComponentSolution.lean
+c3ad4a56e01e96d16cb5d4359d8d49a9184930707c52187228bde0af078bfa46  comparator.components.json
+dd11b8508d9510cdb016b17d07e8f77e941003474124efe194ddc1ca310c3e41  Mazya/Definitions.lean
+2994f2584b0e4fdc4b06651f88f182796227f068c2d8acd74287b231cbc99a63  Mazya/Lacunary.lean
+0ed502ab06907ba009002ad177156a3314d886e307c007823302e230fe26e3da  Mazya/Oscillation.lean
+f056af5135d40a90358c3fa9798e8a94190f5ff3cbbc8e9bdd4d99d870965eb6  Mazya/Positive.lean
+$ sha256sum ComponentChallenge.lean ComponentSolution.lean comparator.components.json Mazya/{Definitions,Lacunary,Oscillation,Positive}.lean | (cd ../../repo && sha256sum -c -)
+ComponentChallenge.lean: OK
+ComponentSolution.lean: OK
+comparator.components.json: OK
+Mazya/Definitions.lean: OK
+Mazya/Lacunary.lean: OK
+Mazya/Oscillation.lean: OK
+Mazya/Positive.lean: OK
